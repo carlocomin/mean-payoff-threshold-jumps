@@ -1,0 +1,15 @@
+# Weight span and value gaps
+
+We compare the Comin–Rizzi full Farey schedule, the new integer-and-replay solver with exact cut entry, and the same solver with corrected deferred fractional updates. The primary comparison is full versus exact. All three are compiled from the same C++ source and compute values and positional policies for both players. The full baseline starts at the minimum edge weight, stops as soon as all values have been assigned, omits infinite rows and short-circuits the inconsistency test at Min rows. It warm-starts each cut, keeps the full arena and uses the same fixed-cut lift code as the exact worklist. All methods use the same conservative cap formula on each arena they solve. We do not apply weight-GCD preprocessing to any method.
+
+Use weight limits 100, 1,000, 10,000, 100,000 and 1,000,000. Hold topology, vertex ownership and seed fixed at every magnitude. Use three seeds per 12-vertex family, and one deterministic three-vertex example. The two-band games use identical graphs and the same edge span at a given limit. Only the internal weights separate their values. The maximum absolute edge weight is denoted by W, the realized edge span by R, and the largest gap between consecutive distinct values by G. Record G as zero on a single-valued game.
+
+| Family | What varies with W |
+| --- | --- |
+| Wide two-band | Two cyclic regions, each with a nonintegral value. G equals 2(W−1). |
+| Narrow two-band | The same regions and exits. R equals 2W while G stays at 4. |
+| One value | Potential differences grow on recurrent edges. Every cycle has mean 1/3. |
+| Random | A directed cycle plus a second action per vertex, with seeded edge weights spread over the range. Determine the values independently by positional enumeration. |
+| Two absorbing values | A three-vertex control with two self-loops and a transient choice. G equals 2W−1. |
+
+Use three balanced timing blocks per arena and rotate solver order. Shuffle arena order with a fixed seed. Pin the process to one logical CPU. Each process runs one solve. The native timer excludes input, output and certification. Set a common elapsed process limit of 3 seconds per timing attempt. On the first timeout, record the censored attempt and omit the remaining repetitions for that method on that arena. Run counters separately on methods that completed all three repetitions, with a 10-second limit. Report completions explicitly. Use the median time per arena and the geometric mean of paired speed ratios within each family and weight setting. A missing pair contributes no numerical speedup. Work counters include both orientations and the integer and fractional phases. Threshold advances exclude cold band initializations, which are recorded separately. Edge visits count kernel examinations and witness scans and exclude preprocessing and induced-graph construction. Certify the two policies of every successful call and check values against the independent family formula or positional enumeration. These are controlled synthetic experiments at fixed graph sizes.

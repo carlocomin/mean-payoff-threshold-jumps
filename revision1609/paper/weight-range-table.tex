@@ -1,0 +1,22 @@
+\begin{table}[htbp]\centering\small
+\begin{tabular}{llrrrrr}
+\toprule
+Family & Solver & $10^2$ & $10^3$ & $10^4$ & $10^5$ & $10^6$\\
+\midrule
+Wide two-band & Bookkeeping & 7.52 & 8.83 & 8.22 & --- & ---\\
+ & Exact & 7.98 & 8.38 & 7.86 & --- & ---\\
+Narrow two-band & Bookkeeping & 7.51 & 8.29 & 8.40 & --- & ---\\
+ & Exact & 6.87 & 7.97 & 8.14 & --- & ---\\
+One value & Bookkeeping & 1.91 & 1.99 & 1.89 & --- & ---\\
+ & Exact & 1.83 & 1.94 & 1.86 & --- & ---\\
+Random & Bookkeeping & 2.35 & 2.98 & 2.81 & --- & ---\\
+ & Exact & 2.85 & 3.00 & 2.83 & --- & ---\\
+Two absorbing values & Bookkeeping & 1.51 & 2.41 & 3.06 & 2.98 & 2.82\\
+ & Exact & 1.46 & 2.91 & 2.96 & 2.83 & 2.80\\
+\midrule
+Completed & CR17 & 13 & 13 & 13 & 1 & 1\\
+ & Bookkeeping & 13 & 13 & 13 & 8 & 1\\
+ & Exact & 13 & 13 & 13 & 10 & 1\\
+\bottomrule\end{tabular}
+\caption{Speedup over the CR17 full sweep using global Farey order and two orientations throughout. Bookkeeping uses the corrected deferred worklist and Exact uses exact cut entry. Each entry is a geometric mean of paired ratios on arenas where all three solvers finished three timings. A dash means no complete triple. The last rows count completions separately for each solver, out of 13 arenas per weight. At $10^5$, the two completions that distinguish Exact from Bookkeeping were close to the process limit.}
+\label{tab:range}\end{table}

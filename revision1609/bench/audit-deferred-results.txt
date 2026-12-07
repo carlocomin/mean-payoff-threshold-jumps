@@ -1,0 +1,6 @@
+all_candidates through_n=1 arenas=14 cuts=42 coordinates=42 noops=0 rounding_only_phases=0 checked_finite_Max_flags=19
+actual_replay through_n=1 arenas=14 cuts=8 coordinates=8 noops=0 rounding_only_phases=0 checked_finite_Max_flags=0
+all_candidates through_n=2 arenas=15890 cuts=95298 coordinates=190554 noops=4716 rounding_only_phases=3852 checked_finite_Max_flags=163423
+actual_replay through_n=2 arenas=15890 cuts=21194 coordinates=33272 noops=864 rounding_only_phases=0 checked_finite_Max_flags=2232
+all_candidates through_n=3 arenas=2016266 cuts=24099810 coordinates=72204090 noops=4207839 rounding_only_phases=2912016 checked_finite_Max_flags=39890107
+actual_replay through_n=3 arenas=2016266 cuts=3343274 coordinates=7909940 noops=884560 rounding_only_phases=302352 checked_finite_Max_flags=2006292

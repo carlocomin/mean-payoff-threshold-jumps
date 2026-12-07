@@ -1,0 +1,17 @@
+# Fractional worklist comparison
+
+## Question and decision
+
+Does carrying partially updated compatibility information between consecutive fractional cuts earn its place in the main solver? The primary comparison is the corrected deferred worklist against an exact-compatibility control with the same owner-specific lift optimizations. A third arm implements the exact refresh used by the seven-page draft. Comparing all three measures the changes that can be obtained while retaining exact compatibility at cut entry.
+
+The primary endpoint is elapsed time for solving both orientations and extracting both policies. The secondary endpoint is time in the fractional loop after the lower-endpoint closure. Each ratio divides comparator time by deferred time. As an editorial decision for this experiment, a gain of at least 10% in speed (ratio 1.10), with the lower endpoint of the paired 95% interval also above 1.10, favors making the deferred worklist the default. Family-specific outcomes and regressions are reported even when the pooled criterion is met. A substantial fractional-only gain can still justify an optional implementation.
+
+## Instances and measurements
+
+The primary corpus uses 12 independent seeds per setting. The seven settings are dense random at (16,10), (25,100), and (40,25), sparse random at (25,100) and (48,25), clustered at (36,25), and layered at (36,25). In each pair the first number is the vertex count and the second sets the weight scale. The layered generator plants a common nonintegral value and adds vertex-potential differences to the edge weights. This gives many positive credits through fractional cuts. The dense, sparse and clustered generators come from the earlier pilot. Three additional dense (50,100) games and deterministic rounding and separated-weight examples serve as stress checks. Stress results are reported separately.
+
+All arms use one C++ executable, one compiler configuration and the same integer sweep, cap, Farey order, subgame construction and lower-endpoint initialization. Each timed solve runs in a fresh process. Only solver time enters the measurements. The harness rotates the three methods through each position across three measured blocks per arena, with a seeded first order. Each instance contributes its median over the three blocks. A separate instrumented invocation records operation counts. All returned policies undergo an independent graph certificate check. All three methods must agree on every value. A process timeout is recorded explicitly.
+
+Report the geometric mean of paired instance ratios per setting and the geometric mean across equally weighted primary settings. Percentile intervals resample paired arenas within each setting. Repetitions belong to the same arena. The intervals describe variation among the generated arenas on this machine. Record the input hashes, raw timings, counts, machine and compiler, and source hashes. The native implementation also undergoes checks against independent positional enumeration on tiny games.
+
+An independent historical-grid check samples five fresh seeds in each of 15 distinct dense settings. It varies the vertex count from 20 to 70 at weight limit 100 and the weight limit from 50 to 350 at 25 vertices, as in the original experiments. The benchmark uses the same paired measurement and certificate checks. We specified this additional corpus during implementation review before computing timing ratios.

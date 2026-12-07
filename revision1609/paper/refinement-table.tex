@@ -1,0 +1,9 @@
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}llrrr@{}}\toprule
+Corpus & Worklist & Local order alone & Direct Min alone & Both\\\midrule
+Primary (84) & Exact & 1.36 & 1.92 & \textbf{2.60}\\
+ & Deferred & 1.35 & 1.82 & \textbf{2.56}\\
+Weight range (39) & Exact & 1.00 & 2.00 & \textbf{2.10}\\
+ & Deferred & 1.03 & 2.12 & \textbf{2.20}\\
+\bottomrule\end{tabular}
+\caption{Speedup from changing the Farey order, Min recovery, or both. Each entry compares the worklist with its own global-order, two-orientation run on the same arenas (geometric mean of paired time ratios). Bold marks the largest speedup in each row.}\label{tab:refinements}\end{table}

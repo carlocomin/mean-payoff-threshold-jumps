@@ -1,0 +1,20 @@
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}llrrrrrr@{}}\toprule
+& & & \multicolumn{3}{c}{Complete solve (s)} & \multicolumn{2}{c}{Speedup over full}\\
+\cmidrule(lr){4-6}\cmidrule(l){7-8}
+$W$ & Family & Arenas & Full & Deferred & Exact & Deferred & Exact\\\midrule
+$10^{5}$ & Wide gap & 3 & 4.43 & \textbf{0.54} & \textbf{0.54} & 8.48 & 8.45\\
+ & Narrow gap & 3 & 4.15 & \textbf{0.53} & \textbf{0.53} & 8.22 & 8.33\\
+ & One value & 3 & 4.07 & \textbf{2.05} & \textbf{2.05} & 2.01 & 2.03\\
+ & Random & 3 & 3.48 & 0.60 & \textbf{0.58} & 4.90 & 4.98\\
+ & Two absorbing values & 1 & 0.05 & \textbf{0.02} & \textbf{0.02} & 3.14 & 2.80\\
+ & \emph{All} & 13 & 4.07 & 0.58 & \textbf{0.57} & 4.93 & 4.93\\
+\midrule
+$10^{6}$ & Wide gap & 3 & 42.56 & \textbf{5.34} & \textbf{5.34} & 8.44 & 8.50\\
+ & Narrow gap & 3 & 41.77 & \textbf{5.38} & \textbf{5.38} & 8.52 & 8.49\\
+ & One value & 3 & 41.03 & \textbf{20.83} & 20.91 & 1.96 & 2.00\\
+ & Random & 3 & 40.78 & 5.83 & \textbf{5.80} & 5.15 & 5.16\\
+ & Two absorbing values & 1 & 0.49 & \textbf{0.17} & \textbf{0.17} & 2.85 & 2.89\\
+ & \emph{All} & 13 & 41.00 & 5.74 & \textbf{5.69} & 4.96 & 4.99\\
+\bottomrule\end{tabular}
+\caption{High-weight comparison. An arena enters a row when all three solvers finish three timings. Each row gives the median of the per-arena medians and the geometric mean of the paired speedups. Bold marks the lowest time, including ties at the displayed precision.}\label{tab:extended}\end{table}

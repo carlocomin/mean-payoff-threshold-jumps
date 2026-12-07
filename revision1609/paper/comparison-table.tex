@@ -1,0 +1,22 @@
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+& & \multicolumn{3}{c}{Complete solve (ms)} & \multicolumn{2}{c}{Speedup over full}\\
+\cmidrule(lr){3-5}\cmidrule(l){6-7}
+Setting & Arenas & Full & Deferred & Exact & Deferred & Exact\\\midrule
+Dense ($n=16$, $W=10$) & 12 & 2.44 & 0.48 & \textbf{0.46} & 4.43 & 4.38\\
+Dense ($n=25$, $W=100$) & 12 & 133.95 & 15.62 & \textbf{15.39} & 7.36 & 7.34\\
+Dense ($n=40$, $W=25$) & 12 & 189.59 & 20.53 & \textbf{20.25} & 8.79 & 8.87\\
+Sparse ($n=25$, $W=100$) & 12 & 35.20 & \textbf{7.60} & 7.95 & 4.97 & 4.93\\
+Sparse ($n=48$, $W=25$) & 12 & 76.62 & 6.94 & \textbf{6.81} & 9.65 & 9.79\\
+Clusters ($n=36$, $W=25$) & 12 & 29.93 & 8.06 & \textbf{7.59} & 3.75 & 3.67\\
+Layered ($n=36$, $W=25$) & 12 & 33.14 & \textbf{16.59} & 16.68 & 2.00 & 1.93\\
+\emph{All primary arenas} & 84 & 40.88 & \textbf{12.00} & 12.30 & 5.20 & 5.16\\
+\midrule
+Wide gap & 9 & 42.43 & \textbf{5.49} & 5.94 & 7.48 & 7.96\\
+Narrow gap & 9 & 45.19 & 5.98 & \textbf{5.74} & 8.00 & 7.81\\
+One value & 9 & 48.68 & \textbf{25.81} & 26.03 & 1.93 & 1.90\\
+Random & 9 & 40.97 & \textbf{5.53} & 5.93 & 4.42 & 4.58\\
+Two absorbing values & 3 & 0.50 & \textbf{0.22} & 0.30 & 2.34 & 1.96\\
+\emph{All weight-range arenas} & 39 & 40.97 & \textbf{5.53} & 5.93 & 4.50 & 4.50\\
+\bottomrule\end{tabular}
+\caption{Full sweep, deferred bookkeeping and exact entry with common Min recovery. Times are medians across arenas of their three-run medians. Speedups are geometric means of within-arena time ratios. Bold marks the lowest displayed time in each row. The lower panel pools $W=10^2,10^3,10^4$.}\label{tab:comparison}\end{table}
